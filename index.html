@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tasky: tablero Kanban para organizar tus tareas. Arrastrá tarjetas entre columnas; todo se guarda en tu navegador.">
+  <title>Tasky · Tablero Kanban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>tasky<span>.</span></h1>
+    <div class="progreso">
+      <span id="progresoTexto">0 de 0 tareas hechas</span>
+      <div class="barra"><div id="progresoBarra"></div></div>
+    </div>
+  </header>
+
+  <form class="nueva" id="formNueva">
+    <label for="titulo" class="oculto">Nueva tarea</label>
+    <input id="titulo" placeholder="¿Qué tenés que hacer?" required maxlength="80" autocomplete="off">
+    <div class="prioridades" role="radiogroup" aria-label="Prioridad">
+      <label><input type="radio" name="prioridad" value="baja" checked><span class="chip baja">Baja</span></label>
+      <label><input type="radio" name="prioridad" value="media"><span class="chip media">Media</span></label>
+      <label><input type="radio" name="prioridad" value="alta"><span class="chip alta">Alta</span></label>
+    </div>
+    <button type="submit">Agregar tarea</button>
+  </form>
+
+  <main class="tablero" id="tablero">
+    <section class="columna" data-estado="pendiente" aria-labelledby="c1"><h2 id="c1">Pendiente <span class="cuenta"></span></h2><ul class="lista"></ul></section>
+    <section class="columna" data-estado="progreso" aria-labelledby="c2"><h2 id="c2">En progreso <span class="cuenta"></span></h2><ul class="lista"></ul></section>
+    <section class="columna" data-estado="hecho" aria-labelledby="c3"><h2 id="c3">Hecho <span class="cuenta"></span></h2><ul class="lista"></ul></section>
+  </main>
+
+  <footer class="pie">Arrastrá las tarjetas o usá los botones ← →. Tus tareas se guardan en este navegador.</footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

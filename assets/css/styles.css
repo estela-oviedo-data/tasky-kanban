@@ -1,0 +1,54 @@
+/* =========================================================
+   Tasky — degradado violeta→celeste con notas de colores
+   ========================================================= */
+:root {
+  --violeta: #6A4CFF;
+  --celeste: #00C2FF;
+  --tinta: #1D1452;
+  --baja: #A8F0D1;
+  --media: #FFE08A;
+  --alta: #FF9AB8;
+  --vidrio: rgba(255, 255, 255, .22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Manrope", system-ui, sans-serif; min-height: 100vh; color: #fff; background: linear-gradient(135deg, var(--violeta), var(--celeste)); background-attachment: fixed; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:focus-visible { outline: 3px solid var(--media); outline-offset: 2px; }
+
+.cabecera { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 2rem 4vw 1rem; }
+.cabecera h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 800; letter-spacing: -.04em; }
+.cabecera h1 span { color: var(--media); }
+.progreso { min-width: 240px; font-weight: 600; }
+.barra { height: 10px; background: var(--vidrio); border-radius: 99px; margin-top: .4rem; overflow: hidden; }
+#progresoBarra { height: 100%; width: 0; background: var(--baja); border-radius: 99px; transition: width .4s; }
+
+.nueva { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 0 4vw 2rem; background: var(--vidrio); padding: 1rem; border-radius: 20px; backdrop-filter: blur(10px); }
+.nueva input[type="text"], #titulo { flex: 1 1 260px; font: inherit; font-size: 1.05rem; padding: .8rem 1rem; border: 0; border-radius: 12px; color: var(--tinta); }
+.prioridades { display: flex; gap: .4rem; }
+.prioridades input { position: absolute; opacity: 0; }
+.chip { display: inline-block; padding: .45rem .9rem; border-radius: 999px; font-weight: 800; color: var(--tinta); cursor: pointer; opacity: .55; }
+.chip.baja { background: var(--baja); } .chip.media { background: var(--media); } .chip.alta { background: var(--alta); }
+.prioridades input:checked + .chip { opacity: 1; box-shadow: 0 0 0 3px #fff; }
+.prioridades input:focus-visible + .chip { outline: 3px solid var(--tinta); }
+.nueva button { font: inherit; font-weight: 800; border: 0; border-radius: 12px; padding: .8rem 1.4rem; background: var(--tinta); color: #fff; cursor: pointer; }
+
+.tablero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; padding: 0 4vw 2rem; align-items: start; }
+.columna { background: var(--vidrio); border-radius: 24px; padding: 1rem; min-height: 340px; backdrop-filter: blur(10px); transition: background .2s; }
+.columna.sobre { background: rgba(255, 255, 255, .4); }
+.columna h2 { font-size: 1.15rem; display: flex; justify-content: space-between; margin: .2rem .3rem 1rem; }
+.cuenta { background: #fff; color: var(--tinta); border-radius: 99px; padding: 0 .6rem; font-size: .9rem; }
+.lista { list-style: none; display: grid; gap: .7rem; min-height: 260px; align-content: start; }
+.vacia { border: 2px dashed rgba(255,255,255,.6); border-radius: 16px; padding: 1.5rem 1rem; text-align: center; font-size: .9rem; }
+
+.tarjeta { background: var(--color); color: var(--tinta); border-radius: 14px; padding: .9rem 1rem; cursor: grab; box-shadow: 0 6px 0 rgba(29, 20, 82, .25); transform: rotate(var(--giro)); }
+.tarjeta.arrastrando { opacity: .4; }
+.tarjeta p { font-weight: 600; word-break: break-word; }
+.tarjeta.hecha p { text-decoration: line-through; opacity: .7; }
+.acciones { display: flex; gap: .3rem; justify-content: flex-end; margin-top: .6rem; }
+.acciones button { font: inherit; border: 0; background: rgba(29, 20, 82, .12); color: var(--tinta); border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-weight: 800; }
+.acciones button:hover { background: rgba(29, 20, 82, .25); }
+
+.pie { text-align: center; padding: 1rem 4vw 2rem; font-weight: 600; }
+
+@media (max-width: 820px) { .tablero { grid-template-columns: 1fr; } .lista { min-height: 80px; } .columna { min-height: auto; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
