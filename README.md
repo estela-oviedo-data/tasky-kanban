@@ -4,7 +4,7 @@
 
 Tablero Kanban para organizar tareas: arrastrá tarjetas entre Pendiente, En progreso y Hecho. Prioridades por color, barra de progreso y guardado automático.
 
-**🔗 Demo en vivo:** https://rumenco1221.github.io/tasky-kanban/
+**🔗 Demo en vivo:** https://estela-oviedo-data.github.io/tasky-kanban/
 
 ![Captura de Tasky Kanban en escritorio](images/captura-escritorio.png)
 
@@ -55,7 +55,7 @@ tasky-kanban/
 
 ## ▶️ Cómo verlo
 
-1. Descargá o cloná el repositorio: `git clone https://github.com/Rumenco1221/tasky-kanban.git`
+1. Descargá o cloná el repositorio: `git clone https://github.com/estela-oviedo-data/tasky-kanban.git`
 2. Abrí `index.html` con doble clic, o usá la extensión **Live Server** de VS Code.
 
 ## ✅ Pruebas
@@ -77,7 +77,7 @@ Verifica SEO básico, semántica, accesibilidad de imágenes y que existan los a
 ## 👩‍💻 Autora
 
 **Estela Oviedo Cortez** — Desarrolladora Full Stack en formación.
-[LinkedIn](https://www.linkedin.com/in/estela-oviedo-cortez-796303228) · [GitHub](https://github.com/Rumenco1221)
+[LinkedIn](https://www.linkedin.com/in/estela-oviedo-cortez-796303228) · [GitHub](https://github.com/estela-oviedo-data)
 
 ## 📄 Licencia
 
